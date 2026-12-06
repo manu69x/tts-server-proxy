@@ -179,6 +179,32 @@ public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
         server.addView(row);
         root.addView(serverC);
 
+        // ---- resilience card: ROM battery managers can force-stop the engine ----
+        MaterialCardView aliveC = Ui.card(this);
+        LinearLayout alive = Ui.into(this, aliveC);
+        alive.addView(Ui.sectionLabel(this, "Keep the engine alive"));
+        TextView aliveNote = new TextView(this);
+        aliveNote.setText("A stopped engine cannot receive broadcasts or restarts: if the "
+                + "persistent \"motore pronto\" notification disappears, open this app once "
+                + "and restart the reader. Keep the battery exemptions below granted, and "
+                + "exclude the app from your ROM's battery/cleanup manager.");
+        aliveNote.setTextSize(13);
+        aliveNote.setTextColor(Ui.attr(this, com.google.android.material.R.attr.colorOnSurfaceVariant));
+        aliveNote.setPadding(0, 0, 0, Ui.dp(this, 12));
+        alive.addView(aliveNote, Ui.lp(LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 0, 0, 0, Ui.dp(this, 12)));
+        MaterialButton battery = Ui.tonal(this, "🔋 Battery & startup settings");
+        battery.setOnClickListener(v -> {
+            try {
+                startActivity(new android.content.Intent(
+                        android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.parse("package:" + getPackageName())));
+            } catch (Throwable ignored) {}
+        });
+        alive.addView(battery, Ui.lp(LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 0, 0, 0, 0));
+        root.addView(aliveC);
+
         // ---- models card ----
         MaterialCardView modelsC = Ui.card(this);
         LinearLayout models = Ui.into(this, modelsC);

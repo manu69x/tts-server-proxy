@@ -70,6 +70,9 @@ public class DiagActivity extends androidx.appcompat.app.AppCompatActivity {
             sb.append("init: ").append(status).append("\n");
             try {
                 sb.append("engine: ").append(tts.getDefaultEngine()).append("\n");
+                android.os.PowerManager pm =
+                        (android.os.PowerManager) getSystemService(POWER_SERVICE);
+                sb.append("battery exempt: ").append(pm != null && pm.isIgnoringBatteryOptimizations(getPackageName())).append("\n");
                 Set<Voice> voices = tts.getVoices();
                 sb.append("total voices: ").append(voices == null ? -1 : voices.size()).append("\n");
                 if (voices != null) for (Voice v : voices)
@@ -129,6 +132,7 @@ public class DiagActivity extends androidx.appcompat.app.AppCompatActivity {
                     getSharedPreferences("config", MODE_PRIVATE).edit();
             if (c.has("endpoint")) e.putString("endpoint", c.getString("endpoint").trim());
             if (c.has("api_key")) e.putString("api_key", c.getString("api_key").trim());
+            if (c.has("default_voice")) e.putString("default_voice", c.getString("default_voice").trim());
             int n = 0;
             if (c.has("models")) {
                 e.putString("models", c.getJSONArray("models").toString());
@@ -137,7 +141,9 @@ public class DiagActivity extends androidx.appcompat.app.AppCompatActivity {
             e.apply();
             f.delete();
             out.setText("Config imported: endpoint=" + c.optString("endpoint")
-                    + ", models=" + n + " (file deleted)");
+                    + ", models=" + n
+                    + (c.has("default_voice") ? ", default=" + c.optString("default_voice") : "")
+                    + " (file deleted)");
         } catch (Throwable t) {
             out.setText("Import error: " + t);
         }

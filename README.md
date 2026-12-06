@@ -64,8 +64,9 @@ POST {endpoint}/v1/audio/speech
   them with the standard voice picker.
 - **Cold-start proof**: if your server is asleep, the engine waits (wake-on-LAN + boot +
   model load can take minutes — read timeout is 420 s), runs as a **foreground service**
-  while synthesizing so Android can't kill it with the screen off, and **retries fast
-  network failures** automatically.
+  while synthesizing so Android can't kill it with the screen off, and **retries
+  automatically** on server errors (HTTP 5xx) and quick network blips — up to 6 attempts
+  with a growing backoff, because a GPU box waking from sleep can crash its first spawns.
 - Requests are cancelled silently — no scary "Speech engine problem" dialogs.
 
 ## 📱 Installation
@@ -149,6 +150,9 @@ voice picker.
 - ✅ Unlimited models/voices, per-language, switchable from any app
 - ✅ Material 3, dark mode, zero-clutter setup with working defaults
 - ✅ Foreground service + progress notification during synthesis
+- ✅ Always-on engine: starts at boot and is restarted after a kill (frozen-engine fix)
+- ✅ Automatic retry on server errors and quick network blips (6 attempts, growing backoff)
+- ✅ Default voice selectable for apps that only set a language
 - ✅ Config backup/restore via `adb push` (one-tap import in the Diagnostics screen)
 - ✅ In-app service log (works even on ROMs where `logcat` is disabled)
 - ✅ API key stored only on the device, sent as `Authorization: Bearer`
@@ -160,9 +164,9 @@ voice picker.
 |---|---|
 | Engine doesn't appear in the TTS list | Reboot once after install; the engine registers itself — no account needed |
 | First synthesis takes 10 s–3 min | **Cold start**: the server wakes and loads the model. Next requests are fast (~3 s) |
-| "Speech engine problem" dialog | Update to ≥ v0.3.2 — cancelled requests no longer surface errors |
+| "Speech engine problem" dialog | Update to ≥ v0.6.0: the engine starts at boot and is restarted after a kill, and cancelled requests are silent. If it still shows up, your ROM force-stopped the engine — open the app once and check the **Keep the engine alive** card |
 | No audio on some servers | The app auto-detects MP3 and decodes it; ensure the endpoint returns valid audio |
-| Wrong voice used by default | The engine picks the **first model matching the requested language** — order your model list accordingly |
+| Wrong voice used by default | Pick it under **Default voice** in the app (what apps that only set a language get). Without one, the **first model matching the requested language** is used |
 | Need to see what's happening | Open **Diagnostics** → *📄 debug.log*: the service logs every synthesis step there |
 
 ## 🔐 Privacy & security

@@ -311,10 +311,14 @@ public class LanTtsService extends TextToSpeechService {
      *  HTTP 5xx regardless of timing: a 500 "upstream command exited prematurely"
      *  means the remote engine crashed at spawn (flaky Vulkan cold start on the TTS
      *  box after wake-from-sleep) — llama-swap re-spawns it on the next attempt and
-     *  the retry succeeds. Timeouts (real cold-server waits) are NOT retried. */
+     *  the retry succeeds. Backoff grows per attempt: consecutive cold-spawn crashes
+     *  can stack 2-3 in a row on the same wake-up, and 3 fixed 2 s retries were not
+     *  enough (v0.6.0 exhausted its budget while the spawn loop was still dying).
+     *  Timeouts (real cold-server waits) are NOT retried. */
     private byte[] post(String base, String apiKey, String model, String voice, String text) throws Exception {
         IOException last = null;
-        for (int attempt = 0; attempt < 3; attempt++) {
+        long[] backoff = {2000, 5000, 10000, 20000, 30000};
+        for (int attempt = 0; attempt <= backoff.length; attempt++) {
             long t0 = System.currentTimeMillis();
             try {
                 return postOnce(base, apiKey, model, voice, text);
@@ -322,9 +326,10 @@ public class LanTtsService extends TextToSpeechService {
                 last = e;
                 boolean fast = System.currentTimeMillis() - t0 <= 15000;
                 boolean serverError = e.getMessage() != null && e.getMessage().startsWith("HTTP 5");
-                if (stopped || (!fast && !serverError)) throw e;
-                dbg("attempt " + (attempt + 1) + " failed (" + e + "), retrying in 2 s");
-                Thread.sleep(2000);
+                if (stopped || attempt >= backoff.length || (!fast && !serverError)) throw e;
+                dbg("attempt " + (attempt + 1) + " failed (" + e + "), retrying in "
+                        + (backoff[attempt] / 1000) + " s");
+                Thread.sleep(backoff[attempt]);
             }
         }
         throw last;
