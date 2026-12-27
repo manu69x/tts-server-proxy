@@ -1,0 +1,5 @@
+theme: jekyll-theme-primer
+title: "Android TTS engine for self-hosted Qwen3-TTS"
+description: "tts-server-proxy is a free, open-source Android system text-to-speech (TTS) engine that speaks through your own self-hosted Qwen3-TTS or any OpenAI-compatible /v1/audio/speech server on your LAN. OpenAI-compatible, no cloud, no telemetry, APK download."
+lang: en-US
+show_downloads: false

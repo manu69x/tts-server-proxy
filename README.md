@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/og-banner.png" alt="tts-server-proxy — Android system TTS engine for self-hosted Qwen3-TTS" width="720">
+
 # 🔊 tts-server-proxy
 
 **A real Android system TTS engine that speaks with your own self-hosted Qwen3-TTS voices.**
@@ -13,7 +15,7 @@ running on **your GPU, on your LAN**. No cloud, no subscriptions, no per-charact
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Cloud](https://img.shields.io/badge/cloud-none-success)
 
-[Installation](#-installation) · [How it works](#-how-it-works) · [Server setup](#-server-side) · [Troubleshooting](#-troubleshooting)
+[Installation](#-installation) · [How it works](#-how-it-works) · [Server setup](#-server-side) · [FAQ](#-frequently-asked-questions-faq) · [Troubleshooting](#-troubleshooting)
 
 </div>
 
@@ -157,6 +159,52 @@ voice picker.
 - ✅ In-app service log (works even on ROMs where `logcat` is disabled)
 - ✅ API key stored only on the device, sent as `Authorization: Bearer`
 - ✅ Zero telemetry, zero cloud
+
+## ❓ Frequently asked questions (FAQ)
+
+### What is tts-server-proxy?
+tts-server-proxy is a free, open-source Android system text-to-speech (TTS) engine — a
+drop-in `TextToSpeechService` that appears in Android's Text-to-speech settings — backed by
+your own self-hosted Qwen3-TTS or any OpenAI-compatible `/v1/audio/speech` server on your
+LAN. It has no cloud dependency and no per-character fees.
+
+### How do I install tts-server-proxy on Android?
+Download `tts-server-proxy-v0.6.1.apk` from the [latest release](../../releases/latest) (or
+the `apk/` folder), install it, open the app and configure your endpoint, model, voice and
+API key, then select **tts-server-proxy** under Settings → System → Languages & input →
+Text-to-speech output. The full steps are in [Installation](#-installation).
+
+### Which TTS servers work with tts-server-proxy?
+Any server that accepts OpenAI-style `POST /v1/audio/speech` requests and returns WAV or
+MP3 audio: Qwen3-TTS via FastAPI or llama-swap, Chatterbox-TTS-Server, Kokoro-FastAPI,
+AllTalk TTS V2 and others. The app auto-detects WAV and decodes MP3 (or anything
+`MediaCodec` can play).
+
+### Is tts-server-proxy free? Does it need the cloud or an account?
+Yes, it is free and open source (MIT). It has no telemetry, no cloud and no account; text,
+audio and your API key stay on your phone and your LAN. An API key is only needed if your
+own server requires one.
+
+### Which Android versions does tts-server-proxy support?
+Android 8.0 (API 26) or newer, tested on Android 15 and 16. It uses the standard Android
+`TextToSpeechService` API, so any reader, browser, navigation or accessibility app can use
+it.
+
+### Can I use my own cloned voices with tts-server-proxy?
+Yes — voice cloning is handled by the TTS server you connect (for example Qwen3-TTS or
+Chatterbox). In tts-server-proxy, one model in your list becomes one Android voice,
+selectable per app or as the default voice.
+
+### Why does the first sentence take 10 seconds or more?
+Your server may be waking from sleep or loading the model (cold start); the engine waits up
+to 420 seconds and retries HTTP 5xx errors with exponential backoff. Later requests are fast
+(a few seconds).
+
+### How do I build tts-server-proxy from source?
+Install JDK 17, Android SDK 35 and Gradle 8.10+, clone the repository and run
+`gradle :app:assembleRelease` (or `:app:assembleDebug` for a debug build). Release builds
+need `app/keystore.properties` and `app/release.keystore.jks`, which are not committed;
+debug builds work out of the box.
 
 ## 🚑 Troubleshooting
 

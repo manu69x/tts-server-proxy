@@ -1,0 +1,121 @@
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="keywords" content="tts-server-proxy, Android TTS engine, Android text to speech, system TTS, self-hosted TTS, Qwen3-TTS, OpenAI compatible TTS, LAN TTS, local TTS server, voice cloning, APK, open source Android app">
+<meta name="application-name" content="tts-server-proxy">
+<meta property="og:image" content="https://manu69x.github.io/tts-server-proxy/docs/og-banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="tts-server-proxy — Android system TTS engine for self-hosted Qwen3-TTS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://manu69x.github.io/tts-server-proxy/docs/og-banner.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "tts-server-proxy",
+  "alternateName": ["tts-server-proxy Android TTS engine", "Android TTS engine for self-hosted Qwen3-TTS"],
+  "url": "https://manu69x.github.io/tts-server-proxy/",
+  "description": "Free, open-source Android system text-to-speech (TTS) engine that speaks through your own self-hosted Qwen3-TTS or any OpenAI-compatible audio-speech server on your LAN. No cloud, no subscriptions, no per-character fees.",
+  "operatingSystem": "Android 8.0 or newer (API 26+; tested on Android 15 and 16)",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Text-to-speech engine",
+  "softwareVersion": "0.6.1",
+  "dateModified": "2026-12-27",
+  "inLanguage": ["en", "it"],
+  "downloadUrl": "https://github.com/manu69x/tts-server-proxy/releases/download/v0.6.1/tts-server-proxy-v0.6.1.apk",
+  "installUrl": "https://github.com/manu69x/tts-server-proxy/releases/tag/v0.6.1",
+  "codeRepository": "https://github.com/manu69x/tts-server-proxy",
+  "license": "https://opensource.org/licenses/MIT",
+  "image": "https://manu69x.github.io/tts-server-proxy/docs/og-banner.png",
+  "author": {
+    "@type": "Person",
+    "name": "Emanuele Viani",
+    "url": "https://github.com/manu69x"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Android system TextToSpeechService engine usable from any app",
+    "Speaks through a self-hosted Qwen3-TTS or any OpenAI-compatible /v1/audio/speech server on the LAN",
+    "Unlimited models and voices, one Android voice per model",
+    "Voice cloning when supported by the TTS server",
+    "Foreground service, boot start, automatic retry on HTTP 5xx and network blips",
+    "Material 3 UI with dark mode, diagnostics log and config backup",
+    "No cloud, no telemetry, no per-character fees; MIT license"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is tts-server-proxy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "tts-server-proxy is a free, open-source Android system text-to-speech (TTS) engine — a drop-in TextToSpeechService that appears in Android's Text-to-speech settings — backed by your own self-hosted Qwen3-TTS or any OpenAI-compatible /v1/audio/speech server on your LAN. It has no cloud dependency and no per-character fees."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install tts-server-proxy on Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download tts-server-proxy-v0.6.1.apk from the latest GitHub release (or the apk/ folder), install it, open the app and configure your endpoint, model, voice and API key, then select tts-server-proxy under Settings → System → Languages & input → Text-to-speech output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which TTS servers work with tts-server-proxy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any server that accepts OpenAI-style POST /v1/audio/speech requests and returns WAV or MP3 audio: Qwen3-TTS via FastAPI or llama-swap, Chatterbox-TTS-Server, Kokoro-FastAPI, AllTalk TTS V2 and others. The app auto-detects WAV and decodes MP3 (or anything MediaCodec can play)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is tts-server-proxy free? Does it need the cloud or an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it is free and open source (MIT). It has no telemetry, no cloud and no account; text, audio and your API key stay on your phone and your LAN. An API key is only needed if your own server requires one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Android versions does tts-server-proxy support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Android 8.0 (API 26) or newer, tested on Android 15 and 16. It uses the standard Android TextToSpeechService API, so any reader, browser, navigation or accessibility app can use it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my own cloned voices with tts-server-proxy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — voice cloning is handled by the TTS server you connect (for example Qwen3-TTS or Chatterbox). In tts-server-proxy, one model in your list becomes one Android voice, selectable per app or as the default voice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the first sentence take 10 seconds or more?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your server may be waking from sleep or loading the model (cold start); the engine waits up to 420 seconds and retries HTTP 5xx errors with exponential backoff. Later requests are fast (a few seconds)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I build tts-server-proxy from source?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Install JDK 17, Android SDK 35 and Gradle 8.10+, clone the repository and run gradle :app:assembleRelease (or :app:assembleDebug for a debug build). Release builds need app/keystore.properties and app/release.keystore.jks, which are not committed; debug builds work out of the box."
+      }
+    }
+  ]
+}
+</script>

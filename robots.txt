@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manu69x.github.io/tts-server-proxy/sitemap.xml
