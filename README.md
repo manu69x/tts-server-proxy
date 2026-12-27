@@ -1,8 +1,8 @@
+# 🔊 tts-server-proxy
+
 <div align="center" markdown="1">
 
 <img src="docs/og-banner.png" alt="tts-server-proxy — Android system TTS engine for self-hosted Qwen3-TTS" width="720">
-
-# 🔊 tts-server-proxy
 
 **A real Android system TTS engine that speaks with your own self-hosted Qwen3-TTS voices.**
 
