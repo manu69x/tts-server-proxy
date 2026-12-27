@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown="1">
 
 <img src="docs/og-banner.png" alt="tts-server-proxy — Android system TTS engine for self-hosted Qwen3-TTS" width="720">
 
@@ -230,7 +230,7 @@ your own with `keytool` to sign your builds.
 
 ---
 
-<div align="center">
+<div align="center" markdown="1">
 
 Built with 🎧 by [@manu69x](https://github.com/manu69x) — voices by [Qwen3-TTS](https://github.com/QwenLM/Qwen3), routing by [llama-swap](https://github.com/mostlygeek/llama-swap).
 
